@@ -1,0 +1,24 @@
+stages:
+  generate_data:
+    cmd: python -m src.generate_data --output data/raw/loan_approval.csv --rows ${data.n_rows} --seed ${data.random_state}
+    deps:
+      - src/generate_data.py
+      - src/data.py
+      - src/config.py
+      - params.yaml
+    outs:
+      - data/raw/loan_approval.csv
+
+  train:
+    cmd: python -m src.train --data data/raw/loan_approval.csv --params params.yaml --model-dir models --report-dir reports
+    deps:
+      - data/raw/loan_approval.csv
+      - src/train.py
+      - src/data.py
+      - src/config.py
+      - src/mlflow_utils.py
+      - params.yaml
+    outs:
+      - models/model.joblib
+    metrics:
+      - reports/metrics.json

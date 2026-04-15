@@ -1,0 +1,13 @@
+data:
+  n_rows: 5000
+  random_state: 42
+
+training:
+  test_size: 0.2
+  random_state: 42
+  max_iter: 400
+  c: 1.0
+
+mlflow:
+  experiment_name: loan-approval-pipeline
+  registered_model_name: LoanApprovalClassifier
